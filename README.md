@@ -1,5 +1,11 @@
 # 月汐 · YueXi
 
+[![build](https://github.com/kukafeiii/yuexi/actions/workflows/build.yml/badge.svg)](https://github.com/kukafeiii/yuexi/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/kukafeiii/yuexi?color=e91e63&label=release)](https://github.com/kukafeiii/yuexi/releases/latest)
+[![license](https://img.shields.io/github/license/kukafeiii/yuexi?color=e91e63)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Android%207.0%2B-e91e63)](https://github.com/kukafeiii/yuexi/releases/latest)
+[![APK](https://img.shields.io/badge/APK-3.0%20MB-e91e63)](https://github.com/kukafeiii/yuexi/releases/latest)
+
 一款**完全离线**的经期记录与周期预测 App。React 18 + TypeScript + Vite 写界面，
 Capacitor 6 打包成 Android 原生应用。
 
