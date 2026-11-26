@@ -1,0 +1,46 @@
+# ── 依赖与构建产物 ────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# ── Capacitor 生成/同步的内容（`npx cap sync` 会重建） ──
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+android/capacitor-cordova-android-plugins/
+
+# ── Android 构建产物 ──────────────────────────────
+android/.gradle/
+android/build/
+android/app/build/
+android/app/release/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+env.local.bat
+
+# ── 本机配置（含 SDK 路径与签名口令，绝不入库） ────────
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+
+# ── 测试产物 ────────────────────────────────────
+test/*.test.mjs
+shots/
+docs/screenshots/*.tmp
+
+# ── 编辑器与系统 ─────────────────────────────────
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+tsconfig.tsbuildinfo

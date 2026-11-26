@@ -1,0 +1,35 @@
+# 统一换行：仓库里存 LF，Windows 上签出为 CRLF
+* text=auto
+
+# shell 脚本必须是 LF，否则 Linux/macOS 上会报 bad interpreter
+*.sh        text eol=lf
+gradlew     text eol=lf
+
+# Windows 批处理必须是 CRLF
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# PowerShell 脚本由 Windows PowerShell 5.1 执行，CRLF 最稳
+*.ps1       text eol=crlf
+
+# Gradle / properties 绝对不能带 BOM，也保持 LF
+*.gradle        text eol=lf
+*.properties    text eol=lf
+gradle-wrapper.properties text eol=lf
+
+# 二进制，禁止任何换行转换
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.webp      binary
+*.gif       binary
+*.ico       binary
+*.jar       binary
+*.jks       binary
+*.keystore  binary
+*.apk       binary
+*.aab       binary
+*.zip       binary
+
+# 语言统计时把截图排除
+docs/screenshots/* linguist-documentation

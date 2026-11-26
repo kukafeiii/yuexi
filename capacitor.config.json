@@ -1,0 +1,18 @@
+{
+  "appId": "top.yuejian.app",
+  "appName": "月汐",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "minWebViewVersion": 60,
+    "minHuaweiWebViewVersion": 10
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#e91e63",
+      "sound": "default"
+    }
+  }
+}
