@@ -18,13 +18,36 @@
 
 ## 二、建仓库并推送
 
+仓库已经初始化好，`main` 分支上有 3 个提交：
+
+```
+e3d52c2 chore: 添加一键推送脚本 push-to-github.ps1
+a27f0d1 chore: 添加 CI 与 .gitattributes
+60be198 feat: 月汐 v0.3.1 - 完全离线的经期记录 App
+```
+
+### 用脚本推（推荐）
+
+```powershell
+# 方式一：Personal Access Token，顺便让脚本建仓库
+powershell -NoProfile -ExecutionPolicy Bypass -File .\push-to-github.ps1 `
+  -User 你的账号 -Repo yuexi -Token ghp_xxxxxxxx -CreateRepo
+
+# 方式二：仓库已在网页上建好，只用 token 推
+powershell -NoProfile -ExecutionPolicy Bypass -File .\push-to-github.ps1 `
+  -User 你的账号 -Repo yuexi -Token ghp_xxxxxxxx
+
+# 方式三：已把公钥加到 https://github.com/settings/keys
+powershell -NoProfile -ExecutionPolicy Bypass -File .\push-to-github.ps1 `
+  -User 你的账号 -Repo yuexi -UseSsh
+```
+
+脚本会依次做：工作区干净检查 → 敏感文件复查 → 切到 `main` → 设 remote →
+推送 → 把 token 从 `.git/config` 里抹掉。加 `-Public` 则建公开仓库（默认私有）。
+
+### 手动推
+
 ```bash
-cd /path/to/yuexi
-git init
-git add -A
-git status              # 确认没有 keystore.properties / local.properties / *.jks / node_modules
-git commit -m "feat: 月汐 v0.3.1 —— 纯离线经期记录 App"
-git branch -M main
 git remote add origin https://github.com/<你的账号>/yuexi.git
 git push -u origin main
 ```
