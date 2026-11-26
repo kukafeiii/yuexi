@@ -221,6 +221,29 @@ node test/stitch.mjs
 
 ---
 
+## 参与贡献
+
+详见 [CONTRIBUTING.md](CONTRIBUTING.md)。三条底线先摆在这儿：
+
+1. 不引入网络请求（`fetch` / `XMLHttpRequest` / `WebSocket` / `axios`）
+2. 不新增 Android 权限，尤其不申请 `INTERNET`
+3. 不引入第三方统计 / 崩溃上报 / 广告 SDK
+
+提 Issue 有两个表单可选：[报告问题](https://github.com/kukafeiii/yuexi/issues/new?template=bug_report.yml) ·
+[功能建议](https://github.com/kukafeiii/yuexi/issues/new?template=feature_request.yml)。空 Issue 已关闭。
+
+## 持续集成
+
+`.github/workflows/build.yml` 在每次 push 到 main 和每个 PR 上跑两个 job：
+
+| job | 内容 |
+|---|---|
+| 前端构建与单元测试 | `npm ci` → `tsc -b` → 逻辑测试 37 项 → 组件测试 27 项 → `npm run build` → 上传 `web-dist` |
+| Android 调试包 | 依赖上一个 job，装 JDK 17 → `cap sync` → `gradlew assembleDebug` → 上传 `yuexi-debug-apk` |
+
+两个 job 都过才会出绿勾，产物在 Actions 页面的 Artifacts 里能直接下。
+e2e 不进 CI —— 截图比对在无头环境里容易假红，本地跑更靠谱。
+
 ## 许可
 
 MIT
