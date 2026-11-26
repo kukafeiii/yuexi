@@ -46,6 +46,11 @@ jobs:
     name: Android 调试包
     runs-on: ubuntu-latest
     needs: web
+    # ubuntu-latest 自带 Android SDK，直接用，不装 setup-android
+    # （那个 action 在 2026-11 起会因为 sdkmanager --licenses 退出码 1 而失败）
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
 
@@ -59,7 +64,17 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      - name: 确认 SDK 组件
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager" ]; then
+            sdkmanager="$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)"
+          fi
+          echo "sdkmanager = $sdkmanager"
+          yes | "$sdkmanager" --licenses >/dev/null 2>&1 || true
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" || true
+          # 缺什么补什么（runner 镜像通常已带 34 / 35，这一步多为幂等）
+          yes | "$sdkmanager" "platforms;android-34" "build-tools;34.0.0" >/dev/null 2>&1 || true
 
       - name: 安装依赖并构建 web
         run: |
