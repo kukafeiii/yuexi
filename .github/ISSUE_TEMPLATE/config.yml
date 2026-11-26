@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 直接下载最新版
+    url: https://github.com/kukafeiii/yuexi/releases/latest
+    about: 装不上、闪退先试最新包，老版本的问题可能已经修了
+  - name: 想改自己用 / 想二次开发
+    url: https://github.com/kukafeiii/yuexi#自定义指引
+    about: 改名字、改图标、改配色、改知识库都在 README 的自定义指引表里
