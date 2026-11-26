@@ -1,0 +1,80 @@
+name: 报告问题
+description: 界面不对、数据丢了、装不上、崩溃 —— 都走这里
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先确认两件事，能省掉一半来回：
+
+        1. **你装的是哪个版本？** 「设置 → 关于」里能看到，或者报 Release 页面的 tag。
+        2. **能不能在浏览器里复现？** 如果 `npm run dev` 里也这样，问题在前端；只有装到手机上才这样，问题多在 Capacitor / Android 侧。
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 设置 → 关于 里的版本号，例如 0.3.2
+      placeholder: "0.3.2"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 设备与系统
+      description: 手机型号 + Android 版本；如果是浏览器复现，写浏览器版本
+      placeholder: "Redmi K60 / Android 14；或 Edge 131"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开 App 开始，一步一步写。越具体越快定位。
+      placeholder: |
+        1. 首页点「标记经期」
+        2. 切到日历，点 11/16
+        3. 点「标记为经期开始」
+        4. 弹层没有关闭，页面卡住
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你预期会怎样
+      placeholder: "弹层关掉，日历上 16 号变成实心玫红"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际发生了什么
+      description: 有截图直接拖进来。有报错的话把完整文字贴上来，别只写「报错了」。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data-affects
+    attributes:
+      label: 这次问题有没有影响你已有的记录数据
+      options:
+        - 没有，只是显示/交互问题
+        - 有，数据看起来不对（日期错了、记录丢了）
+        - 不确定
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我在现有 Issues 里搜过，没有重复
+          required: true
+        - label: 我装的是官方 Release 页面下载的包，不是自己乱改过的
+          required: false
