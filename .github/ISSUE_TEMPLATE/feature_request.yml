@@ -1,0 +1,53 @@
+name: 功能建议
+description: 想要新的记录项、新的提醒、新的统计口径
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提功能前先说清楚一件事：**这个 App 不做账号、不做云同步、不做社交、不做付费**。
+        和「数据只存在本机」冲突的方向不会被合并，其余都可以聊。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你现在遇到的麻烦是什么
+      description: 先说场景，再说方案。「想要 X 功能」通常不够，说清楚你在什么情况下觉得别扭。
+      placeholder: |
+        我周期不太规律（25~35 天），现在 App 用平均周期算排卵日，
+        差一天就偏很多。我想知道还有没有别的判断办法。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望的改法
+      description: 如果你已经想清楚交互，直接描述；没想清楚就写你想要的结果。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 大概落在哪一块
+      options:
+        - 首页（阶段卡 / 日历 / 预测）
+        - 问答（知识库 / 在线大模型）
+        - 设置（周期参数 / 主题 / 密码 / 备份）
+        - 通知提醒
+        - 构建与工程（脚本、CI、文档）
+        - 其他
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: 请确认这个功能不违反项目底线
+      options:
+        - label: 它不需要联网（或只在用户自己填 API Key 的可选路径里联网）
+          required: true
+        - label: 它不需要新增 Android 权限
+          required: true
